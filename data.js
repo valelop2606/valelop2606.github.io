@@ -137,6 +137,57 @@ window.PROJECTS = [
   },
 ];
 
+/* Secondary projects: smaller cards under the main ones.
+   `gallery` opens the listed screenshots in the viewer. */
+window.MORE_PROJECTS = [
+  {
+    id: 'mixify',
+    title: 'Mixify',
+    kind: { en: 'Android app · team of 3', es: 'App Android · equipo de 3' },
+    summary: {
+      en: 'Cocktail app: find what you can make with the ingredients at home, and work out quantities for an event. I built the recipe screen, the JSON data layer and the shopping list.',
+      es: 'App de cócteles: encuentra qué puedes preparar con lo que tienes en casa y calcula cantidades para un evento. Hice la pantalla de receta, la capa de datos en JSON y la lista de compras.',
+    },
+    tags: ['Kotlin', 'Android', 'Material', 'Firebase Auth'],
+    repo: 'https://github.com/valelop2606/Mixify',
+    video: 'assets/mixify-demo.mp4',
+    media: { type: 'image', src: 'assets/mixify.png', alt: 'Mixify: home, ingredient search and recipe screens' },
+  },
+  {
+    id: 'postventa',
+    title: 'Gestión Postventa',
+    kind: { en: 'Web system', es: 'Sistema web' },
+    summary: {
+      en: 'After-sales management: customers, products, warranty claims, technicians and spare parts stock, with separate admin and customer areas.',
+      es: 'Gestión de postventa: clientes, productos, reclamos de garantía, técnicos e inventario de repuestos, con áreas separadas para admin y cliente.',
+    },
+    tags: ['PHP', 'PostgreSQL', 'HTML', 'CSS'],
+    repo: 'https://github.com/valelop2606/gestion-postventa',
+    media: { type: 'image', src: 'assets/postventa-dashboard.png', alt: 'Gestión Postventa admin dashboard' },
+    gallery: [
+      { src: 'assets/postventa-dashboard.png', alt: 'Admin dashboard' },
+      { src: 'assets/postventa-reclamos.png', alt: 'Warranty claims list' },
+      { src: 'assets/postventa-productos.png', alt: 'Product catalog' },
+    ],
+  },
+  {
+    id: 'ailabs',
+    title: 'AI Labs',
+    kind: { en: 'Notebooks · AI course', es: 'Notebooks · materia de IA' },
+    summary: {
+      en: 'Eight machine learning exercises: KNN (also from scratch with NumPy), decision trees, logistic regression, kernels, and neural networks in Keras and PyTorch.',
+      es: 'Ocho ejercicios de machine learning: KNN (también desde cero con NumPy), árboles de decisión, regresión logística, kernels y redes neuronales en Keras y PyTorch.',
+    },
+    tags: ['Python', 'scikit-learn', 'PyTorch', 'Keras'],
+    repo: 'https://github.com/valelop2606/ai-labs',
+    media: { type: 'image', src: 'assets/ai-labs-kernels.png', alt: 'Decision boundaries of polynomial, RBF and linear kernels' },
+    gallery: [
+      { src: 'assets/ai-labs-kernels.png', alt: 'Decision boundaries of polynomial, RBF and linear kernels' },
+      { src: 'assets/ai-labs-confusion.png', alt: 'Confusion matrices of the Keras and PyTorch models' },
+    ],
+  },
+];
+
 window.I18N = {
   en: {
     skip: 'Skip to content',
@@ -148,7 +199,7 @@ window.I18N = {
     'hero.loc': 'La Paz, Bolivia · Remote (UTC−4)', 'hero.langs': 'Spanish · English (B2)',
     'projects.eyebrow': 'Selected work', 'projects.title': 'Projects',
     'projects.lead': 'Real code you can read, run and try. Each project links to its repository and, where available, a live deploy or demo video.',
-    'p.code': 'Code', 'p.live': 'Live demo', 'p.docs': 'API docs', 'p.video': 'Watch demo', 'p.more': 'More on GitHub',
+    'p.code': 'Code', 'p.live': 'Live demo', 'p.docs': 'API docs', 'p.video': 'Watch demo', 'p.more': 'More on GitHub', 'p.shots': 'Screenshots', 'more.title': 'Other projects',
     'services.eyebrow': 'How I can help', 'services.title': 'Services',
     's1.t': 'REST APIs', 's1.d': 'Express or NestJS APIs with auth, validation, roles, OpenAPI docs and tests, ready for your frontend or mobile app.',
     's2.t': 'Integrations & automations', 's2.d': 'Connect your app to payment providers, webhooks, email, messaging or AI models, with retries and idempotency.',
@@ -181,7 +232,7 @@ window.I18N = {
     'hero.loc': 'La Paz, Bolivia · Remoto (UTC−4)', 'hero.langs': 'Español · Inglés (B2)',
     'projects.eyebrow': 'Trabajo seleccionado', 'projects.title': 'Proyectos',
     'projects.lead': 'Código real que puedes leer, correr y probar. Cada proyecto enlaza a su repositorio y, cuando existe, a su deploy o video demo.',
-    'p.code': 'Código', 'p.live': 'Ver en vivo', 'p.docs': 'Docs de la API', 'p.video': 'Ver demo', 'p.more': 'Más en GitHub',
+    'p.code': 'Código', 'p.live': 'Ver en vivo', 'p.docs': 'Docs de la API', 'p.video': 'Ver demo', 'p.more': 'Más en GitHub', 'p.shots': 'Ver capturas', 'more.title': 'Otros proyectos',
     'services.eyebrow': 'Cómo puedo ayudarte', 'services.title': 'Servicios',
     's1.t': 'APIs REST', 's1.d': 'APIs en Express o NestJS con autenticación, validación, roles, documentación OpenAPI y tests, listas para tu frontend o app móvil.',
     's2.t': 'Integraciones y automatizaciones', 's2.d': 'Conecto tu app con pasarelas de pago, webhooks, email, mensajería o modelos de IA, con reintentos e idempotencia.',

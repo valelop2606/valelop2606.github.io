@@ -20,6 +20,7 @@
   const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
   /* ---------- Projects ---------- */
+  const findProject = (id) => [...window.PROJECTS, ...window.MORE_PROJECTS].find((x) => x.id === id);
   function codePanel(code) {
     const body = code.lines.map(([cls, txt]) => `<span class="c-${cls}">${esc(txt)}</span>`).join('');
     return `<div class="codepanel" aria-hidden="true">
@@ -32,7 +33,7 @@
     if (m && m.type === 'image') {
       return `<button class="media media--img" type="button" data-view="${p.id}" aria-label="${esc(m.alt)}: ${t('p.video') === 'Ver demo' ? 'ampliar' : 'enlarge'}">
         <img src="${esc(m.src)}" alt="${esc(m.alt)}" decoding="async"
-          onerror="this.closest('.media').outerHTML = window.__codeFallback('${p.id}')" />
+          ${p.code ? `onerror="this.closest('.media').outerHTML = window.__codeFallback('${p.id}')"` : 'loading="lazy"'} />
         <span class="media__hint">${icon('expand')}</span></button>`;
     }
     if (m && m.type === 'video') {
@@ -47,6 +48,23 @@
 
   function linkBtn(href, label, ic, primary) {
     return `<a class="btn btn--sm ${primary ? 'btn--primary' : 'btn--ghost'}" href="${esc(href)}" target="_blank" rel="noopener">${icon(ic)}${label}</a>`;
+  }
+
+  function smallCard(p) {
+    const actions = [
+      linkBtn(p.repo, t('p.code'), 'code', false),
+      p.video && `<button class="btn btn--sm btn--ghost" type="button" data-video="${p.id}">${icon('play')}${t('p.video')}</button>`,
+      p.gallery && `<button class="btn btn--sm btn--ghost" type="button" data-view="${p.id}">${icon('expand')}${t('p.shots')}</button>`,
+    ].filter(Boolean).join('');
+    return `<article class="project project--small reveal" id="p-${p.id}">
+      ${mediaBlock(p)}
+      <div class="project__body">
+        <div><h4>${esc(pick(p.title))}</h4><p class="project__kind">${esc(pick(p.kind))}</p></div>
+        <p class="project__summary">${esc(pick(p.summary))}</p>
+        <ul class="tags" aria-label="Tech stack">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="project__actions">${actions}</div>
+      </div>
+    </article>`;
   }
 
   function renderProjects() {
@@ -73,6 +91,8 @@
         </div>
       </article>`;
     }).join('') +
+      `<h3 class="projects__sub reveal">${t('more.title')}</h3>
+      <div class="projects__more">${window.MORE_PROJECTS.map(smallCard).join('')}</div>` +
       `<a class="more reveal" href="https://github.com/valelop2606?tab=repositories" target="_blank" rel="noopener">${t('p.more')} <span aria-hidden="true">→</span></a>`;
     observeReveals();
   }
@@ -143,7 +163,7 @@
     const v = e.target.closest('[data-video]');
     const img = e.target.closest('[data-view]');
     if (v) {
-      const p = window.PROJECTS.find((x) => x.id === v.dataset.video);
+      const p = findProject(v.dataset.video);
       const vid = p.video;
       openViewer(
         typeof vid === 'object' && vid.type === 'youtube'
@@ -151,8 +171,9 @@
           : `<video src="${esc(vid)}" controls autoplay playsinline></video>`,
       );
     } else if (img) {
-      const p = window.PROJECTS.find((x) => x.id === img.dataset.view);
-      openViewer(`<img src="${esc(p.media.src)}" alt="${esc(p.media.alt)}" />`);
+      const p = findProject(img.dataset.view);
+      const shots = p.gallery || [p.media];
+      openViewer(shots.map((m) => `<img src="${esc(m.src)}" alt="${esc(m.alt)}" />`).join(''));
     }
   });
 
